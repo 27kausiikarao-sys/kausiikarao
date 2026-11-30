@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7657b8">
+<title>Digital Wise | Social Media Ethics</title>
+<style>
+:root{--bg:#faf8ff;--surface:#fff;--primary:#7657b8;--primary-dark:#54378e;--accent:#f5a6c9;--text:#29243a;--muted:#777184;--border:#eee8f7;--soft:#f1eaff;--success:#23865c;--danger:#d65b70;--shadow:0 8px 30px rgba(75,50,120,.09)}
+body.dark{--bg:#171522;--surface:#242132;--primary:#b69af1;--primary-dark:#d1bafa;--accent:#d58eb6;--text:#f4efff;--muted:#b9b1c9;--border:#383247;--soft:#302942;--shadow:0 8px 30px rgba(0,0,0,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;transition:background .3s,color .3s}
+a{text-decoration:none;color:inherit}button{font-family:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:1000;background:var(--surface);box-shadow:0 2px 15px rgba(0,0,0,.06)}
+.navbar{max-width:1200px;margin:auto;padding:13px 25px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;color:var(--primary)}
+.logo-icon{width:43px;height:43px;background:var(--soft);border-radius:14px;display:grid;place-items:center;font-size:23px}
+.logo small{display:block;font-size:10px;color:var(--muted);font-weight:500;letter-spacing:1px}
+.nav-links{display:flex;align-items:center;gap:21px}
+.nav-links a{font-size:13px;font-weight:600;color:var(--muted);transition:.2s}
+.nav-links a:hover{color:var(--primary)}
+.theme-btn,.menu-btn{background:var(--soft);border:none;padding:10px 13px;border-radius:12px;color:var(--text);font-size:17px}
+.menu-btn{display:none}
+section{padding:85px 25px;scroll-margin-top:75px}
+.container{max-width:1100px;margin:auto}
+.section-heading{text-align:center;margin-bottom:45px}
+.eyebrow{color:var(--primary);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.section-heading h2{font-size:clamp(27px,4vw,39px);margin:10px 0;line-height:1.3}
+.section-heading p{color:var(--muted);max-width:650px;margin:auto;font-size:15px}
+.hero{min-height:580px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(135deg,#f1eaff,#fceaf3,#e8f2ff);position:relative}
+body.dark .hero{background:linear-gradient(135deg,#302443,#39243c,#242c45)}
+.hero-content{max-width:1100px;margin:auto;width:100%;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:40px}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.12;color:#503879;margin:15px 0}
+body.dark .hero h1{color:#e0ceff}.hero h1 span{color:#bb70a5}
+.hero p{max-width:540px;color:#655c72;margin-bottom:25px;font-size:16px}
+body.dark .hero p{color:#ded4eb}
+.primary-btn{display:inline-block;background:var(--primary);color:white;padding:13px 25px;border:none;border-radius:12px;font-weight:700;transition:.2s}
+.primary-btn:hover{transform:translateY(-3px);background:var(--primary-dark)}
+.hero-art{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);border-radius:35px;padding:35px;text-align:center;box-shadow:var(--shadow);transform:rotate(2deg)}
+.hero-art .big-icon{font-size:115px}.hero-art h3{color:#503879;font-size:23px;margin-top:10px}.hero-art p{margin:5px auto;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--surface);padding:27px;border-radius:20px;border:1px solid var(--border);box-shadow:var(--shadow);transition:.25s}
+.card:hover{transform:translateY(-5px)}.card-icon{font-size:35px;margin-bottom:12px}.card h3{font-size:19px;margin-bottom:10px}
+.card p,.card li{color:var(--muted);font-size:14px}.card ul{padding-left:19px;margin-top:12px}.card li{margin-bottom:7px}
+.tip{background:var(--soft);border-left:4px solid var(--primary);border-radius:12px;padding:20px 23px;margin-top:30px}
+.tip strong{color:var(--primary)}.tip p{font-size:14px;color:var(--muted);margin-top:5px}
+.intro-banner{background:var(--primary);color:white;padding:35px;border-radius:22px;margin-top:30px;text-align:center}
+.intro-banner h3{font-size:23px}.intro-banner p{opacity:.9;margin-top:8px}
+.games-section{background:var(--soft)}
+.game-card{background:var(--surface);border-radius:22px;padding:30px;box-shadow:var(--shadow);border:1px solid var(--border);max-width:760px;margin:0 auto 30px}
+.game-label{color:var(--primary);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.game-card h3{font-size:24px;margin:8px 0}.game-description{color:var(--muted);font-size:14px;margin-bottom:20px}
+.progress-track{height:8px;background:var(--soft);border-radius:20px;overflow:hidden;margin:18px 0}
+.progress-bar{height:100%;background:var(--primary);width:0%;transition:.3s}
+.question{font-size:17px;font-weight:700;margin:20px 0}
+.choices{display:grid;gap:12px}
+.choice{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:14px 17px;text-align:left;font-size:14px;transition:.2s}
+.choice:hover:not(:disabled){border-color:var(--primary);background:var(--soft)}
+.choice:disabled{cursor:default;opacity:.85}.choice.correct{border:2px solid var(--success);background:rgba(35,134,92,.1)}
+.choice.wrong{border:2px solid var(--danger);background:rgba(214,91,112,.1)}
+.feedback{display:none;margin-top:18px;padding:15px;background:var(--soft);border-radius:12px;font-size:14px}
+.game-controls{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px}
+.score{font-weight:700;color:var(--primary);font-size:14px}
+.secondary-btn{background:var(--soft);border:1px solid var(--border);color:var(--primary);padding:11px 18px;border-radius:10px;font-weight:700}
+.result{display:none;text-align:center;padding:25px}.result .result-icon{font-size:55px}
+.result h3{font-size:25px;margin:10px}.result p{color:var(--muted);margin-bottom:18px}
+.about-layout{display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:45px}
+.avatar-box{background:linear-gradient(135deg,#edddff,#fce3ef);border-radius:30px;padding:45px;text-align:center}
+.avatar{width:155px;height:155px;background:white;border-radius:50%;display:grid;place-items:center;font-size:85px;margin:auto;box-shadow:var(--shadow)}
+.avatar-box h3{margin-top:18px;color:#583c83;font-size:22px}.avatar-box p{color:#826c9a;font-size:13px}
+.about-text h2{font-size:34px;margin:10px 0}.about-text p{color:var(--muted);margin-bottom:15px;font-size:15px}
+.about-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.about-tags span{padding:8px 13px;background:var(--soft);color:var(--primary);font-size:12px;font-weight:700;border-radius:20px}
+footer{background:#302448;color:white;padding:40px 25px}
+.footer-content{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:25px}
+footer h3{font-size:22px}footer p{font-size:13px;color:#c8bfd6;margin-top:5px}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}.footer-links a{color:#e6d9ff;font-size:13px}
+.footer-links a:hover{color:#f5a6c9}
+.back-top{position:fixed;bottom:25px;right:25px;width:45px;height:45px;border:none;border-radius:14px;background:var(--primary);color:white;font-size:20px;box-shadow:var(--shadow);display:none;z-index:900}
+.back-top.show{display:block}
+@media(max-width:850px){.nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--surface);padding:20px;flex-direction:column;align-items:flex-start;gap:17px;box-shadow:var(--shadow)}.nav-links.active{display:flex}.menu-btn{display:block}.hero-content{grid-template-columns:1fr;text-align:center}.hero p{margin-left:auto;margin-right:auto}.hero-art{max-width:400px;margin:auto}.grid{grid-template-columns:repeat(2,1fr)}.about-layout{grid-template-columns:1fr}.avatar-box{max-width:400px;margin:auto;width:100%}}
+@media(max-width:550px){section{padding:65px 18px}.navbar{padding:12px 16px}.logo{font-size:18px}.grid{grid-template-columns:1fr}.hero{padding:55px 20px}.hero-art .big-icon{font-size:85px}.game-card{padding:21px}.footer-content{flex-direction:column;text-align:center}.footer-links{justify-content:center}.game-controls{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header>
+<nav class="navbar">
+<a href="#home" class="logo"><span class="logo-icon">💜</span><span>Digital Wise<small>THINK • SHARE • CARE</small></span></a>
+<div class="nav-links" id="navLinks">
+<a href="#home">Home</a><a href="#ethics">Digital Ethics</a><a href="#safety">Safety Tips</a><a href="#impact">Real-Life Situations</a><a href="#games">Scenario Games</a><a href="#about">About Me</a>
+</div>
+<div style="display:flex;gap:9px;align-items:center"><button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">🌙</button><button class="menu-btn" id="menuToggle" aria-label="Open navigation">☰</button></div>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<div><span class="eyebrow">YOUR GUIDE TO A BETTER DIGITAL WORLD ✨</span>
+<h1>Be Smart.<br>Be Kind.<br><span>Be Digital Wise.</span></h1>
+<p>Welcome to Digital Wise, a website designed to help teenagers understand social media ethics and responsible online behaviour. Learn how to protect yourself, respect others and make better decisions in the digital world.</p>
+<a href="#ethics" class="primary-btn">Start Exploring →</a></div>
+<div class="hero-art"><div class="big-icon">📱💜</div><h3>Your Digital World Matters</h3><p>Make every click a responsible one.</p><p>🌸 Respect • Responsibility • Safety 🌸</p></div>
+</div>
+</section>
+
+<section id="ethics"><div class="container">
+<div class="section-heading"><span class="eyebrow">01 — UNDERSTANDING THE BASICS</span><h2>What Is Digital Ethics?</h2><p>Digital ethics refers to the values and principles that guide people to behave responsibly when using technology and social media.</p></div>
+<div class="grid">
+<div class="card"><div class="card-icon">🤝</div><h3>Respect Others Online</h3><p>Treat people with kindness and respect, just as you would in face-to-face conversations.</p><ul><li>Use polite language.</li><li>Avoid hurtful comments.</li><li>Respect different opinions.</li></ul></div>
+<div class="card"><div class="card-icon">🔐</div><h3>Protect Privacy</h3><p>Personal information should be kept safe when interacting with others on social media.</p><ul><li>Do not share passwords.</li><li>Keep private details secure.</li><li>Check account privacy settings.</li></ul></div>
+<div class="card"><div class="card-icon">📰</div><h3>Share Responsibly</h3><p>Think carefully before sharing information because not everything online is accurate.</p><ul><li>Check information first.</li><li>Avoid spreading rumours.</li><li>Give credit to original creators.</li></ul></div>
+</div>
+<div class="tip"><strong>💡 Remember:</strong><p>Your online actions can affect real people. Always think about the consequences before posting, commenting or sharing.</p></div>
+</div></section>
+
+<section id="safety" style="background:var(--surface)"><div class="container">
+<div class="section-heading"><span class="eyebrow">02 — STAY SAFE ONLINE</span><h2>How Can You Stay Safe?</h2><p>Practising good online habits helps teenagers enjoy social media while reducing unnecessary risks.</p></div>
+<div class="grid">
+<div class="card"><div class="card-icon">🔑</div><h3>Strong Passwords</h3><p>Create unique passwords and avoid sharing them with other people.</p><ul><li>Use different passwords for different accounts.</li><li>Enable two-factor authentication.</li><li>Never share verification codes.</li></ul></div>
+<div class="card"><div class="card-icon">🚫</div><h3>Think Before You Post</h3><p>Once something is shared online, it may be difficult to control where it goes.</p><ul><li>Avoid posting private information.</li><li>Ask permission before sharing photographs.</li><li>Consider your digital footprint.</li></ul></div>
+<div class="card"><div class="card-icon">🛡️</div><h3>Handle Online Problems</h3><p>Know what to do when you experience uncomfortable online interactions.</p><ul><li>Block and report harmful accounts.</li><li>Keep evidence of concerning messages.</li><li>Speak to a trusted adult when necessary.</li></ul></div>
+</div>
+<div class="tip"><strong>🌷 A useful habit:</strong><p>Before clicking a link or responding to a message, check whether the sender and information are trustworthy.</p></div>
+</div></section>
+
+<section id="impact"><div class="container">
+<div class="section-heading"><span class="eyebrow">03 — REAL-LIFE SITUATIONS</span><h2>Digital Ethics in Everyday Life</h2><p>Social media decisions may seem small, but they can have meaningful consequences for individuals and communities.</p></div>
+<div class="grid">
+<div class="card"><div class="card-icon">💬</div><h3>Cyberbullying</h3><p>Hurtful messages, embarrassing posts and repeated harassment can negatively affect someone's online experience.</p><ul><li>Do not participate in online harassment.</li><li>Support people who are being targeted.</li><li>Report harmful behaviour.</li></ul></div>
+<div class="card"><div class="card-icon">📢</div><h3>Fake News and Misinformation</h3><p>False or misleading information can spread quickly when people share content without checking its accuracy.</p><ul><li>Check the original source.</li><li>Compare reliable sources.</li><li>Avoid sharing unverified claims.</li></ul></div>
+<div class="card"><div class="card-icon">📸</div><h3>Privacy and Consent</h3><p>Sharing another person's photograph or private conversation without permission can violate their privacy.</p><ul><li>Ask permission before posting.</li><li>Respect personal boundaries.</li><li>Remove content if someone requests it.</li></ul></div>
+</div>
+<div class="intro-banner"><h3>Think Before You Click! 💜</h3><p>A responsible digital citizen makes the online world safer, kinder and more trustworthy for everyone.</p></div>
+</div></section>
+
+<section class="games-section" id="games"><div class="container">
+<div class="section-heading"><span class="eyebrow">04 — LEARN THROUGH PLAY</span><h2>Scenario Games 🎮</h2><p>Test your knowledge through two interactive activities. Make your choices, learn from the feedback and improve your digital decision-making skills!</p></div>
+<div class="game-card" id="gameOne">
+<span class="game-label">GAME 01 • DECISION-MAKING STORY</span><h3>The Digital Dilemma</h3><p class="game-description">Imagine you are a student using social media. You will face four everyday situations. Choose the most responsible action.</p>
+<div id="storyStart"><div style="font-size:50px;text-align:center;margin:20px">📱</div><p style="text-align:center;color:var(--muted);margin-bottom:20px">Are you ready to make smart digital decisions?</p><div style="text-align:center"><button class="primary-btn" onclick="startStory()">Start Game →</button></div></div>
+<div id="storyPlay" style="display:none"><div class="game-controls"><span class="score" id="storyProgress">Situation 1 of 4</span><span class="score" id="storyScore">Score: 0</span></div><div class="progress-track"><div class="progress-bar" id="storyBar"></div></div><div class="question" id="storyQuestion"></div><div class="choices" id="storyChoices"></div><div class="feedback" id="storyFeedback"></div><div style="text-align:right;margin-top:17px"><button class="primary-btn" id="storyNext" style="display:none" onclick="nextStory()">Next Situation →</button></div></div>
+<div class="result" id="storyResult"><div class="result-icon" id="storyResultIcon">🏆</div><h3 id="storyResultTitle">Well Done!</h3><p id="storyResultText"></p><p class="score" id="storyFinalScore"></p><button class="primary-btn" onclick="startStory()">Play Again ↻</button></div>
+</div>
+<div class="game-card" id="gameTwo">
+<span class="game-label">GAME 02 • SPOT THE RED FLAG</span><h3>Online Safety Detective 🔍</h3><p class="game-description">Read each online situation and decide whether it is a responsible action or a digital red flag.</p>
+<div id="detectiveStart"><div style="font-size:50px;text-align:center;margin:20px">🕵️</div><p style="text-align:center;color:var(--muted);margin-bottom:20px">Can you identify all the online warning signs?</p><div style="text-align:center"><button class="primary-btn" onclick="startDetective()">Start Challenge →</button></div></div>
+<div id="detectivePlay" style="display:none"><div class="game-controls"><span class="score" id="detectiveProgress">Question 1 of 5</span><span class="score" id="detectiveScore">Score: 0</span></div><div class="progress-track"><div class="progress-bar" id="detectiveBar"></div></div><div class="question" id="detectiveQuestion"></div><div class="choices" id="detectiveChoices"></div><div class="feedback" id="detectiveFeedback"></div><div style="text-align:right;margin-top:17px"><button class="primary-btn" id="detectiveNext" style="display:none" onclick="nextDetective()">Next Question →</button></div></div>
+<div class="result" id="detectiveResult"><div class="result-icon" id="detectiveResultIcon">🔍</div><h3 id="detectiveResultTitle">Challenge Complete!</h3><p id="detectiveResultText"></p><p class="score" id="detectiveFinalScore"></p><button class="primary-btn" onclick="startDetective()">Play Again ↻</button></div>
+</div>
+</div></section>
+
+<section id="about"><div class="container"><div class="about-layout">
+<div class="avatar-box"><div class="avatar">👩🏻‍🎓</div><h3>Kausiikarao</h3><p>Foundation in TESL Student</p></div>
+<div class="about-text"><span class="eyebrow">A LITTLE ABOUT THE CREATOR</span><h2>Hello, welcome to my website! 💜</h2>
+<p>My name is Kausiikarao, and I am currently pursuing Foundation in Teaching English as a Second Language (TESL) at Management and Science University (MSU), Shah Alam.</p>
+<p>I created Digital Wise to raise awareness about social media ethics and responsible online behaviour, especially among teenagers. Social media has become an important part of everyday life, so I believe it is essential to understand how our actions can affect others in the digital world.</p>
+<p>Through this website, I hope visitors will learn to use social media wisely, protect their privacy, respect others and become more responsible digital citizens.</p>
+<div class="about-tags"><span>🎓 Foundation in TESL</span><span>💻 Digital Learning</span><span>🌸 Creativity</span><span>💜 Social Media Ethics</span></div>
+</div></div></div></section>
+
+<footer><div class="footer-content"><div><h3>💜 Digital Wise</h3><p>© 2026 Digital Wise. All rights reserved.</p><p>Created by Kausiikarao for Digital Educator: Social Media Ethics Video Campaign.</p></div><div class="footer-links"><a href="#home">Home</a><a href="#games">Scenario Games</a><a href="#about">About Me</a></div></div></footer>
+<button class="back-top" id="backTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const menuToggle=document.getElementById('menuToggle'),navLinks=document.getElementById('navLinks');
+menuToggle.addEventListener('click',()=>navLinks.classList.toggle('active'));
+document.querySelectorAll('.nav-links a').forEach(link=>link.addEventListener('click',()=>navLinks.classList.remove('active')));
+const themeToggle=document.getElementById('themeToggle');
+themeToggle.addEventListener('click',()=>{document.body.classList.toggle('dark');themeToggle.textContent=document.body.classList.contains('dark')?'☀️':'🌙'});
+const backTop=document.getElementById('backTop');
+window.addEventListener('scroll',()=>backTop.classList.toggle('show',window.scrollY>350));
+
+const storyData=[
+{question:"Your classmate posts an embarrassing photograph of another student without their permission. What should you do?",options:["Share the photograph with more friends.","Laugh and leave funny comments.","Encourage your classmate to remove it and respect the student's privacy.","Save the photograph for later."],answer:2,feedback:"Correct! Respecting someone's privacy and asking for consent are important parts of digital ethics."},
+{question:"You receive a message from an unknown account asking for your password. What is your response?",options:["Send the password because the person seems friendly.","Ignore the request and report the suspicious account.","Ask your friends to send their passwords too.","Share your password but change it later."],answer:1,feedback:"Correct! Never share your password with strangers. Protect your account and report suspicious activity."},
+{question:"You see a shocking news story on social media, but you are unsure whether it is true. What should you do?",options:["Share it immediately.","Add your own information to make it interesting.","Check reliable sources before sharing it.","Forward it to every group chat."],answer:2,feedback:"Correct! Checking information from reliable sources helps prevent misinformation from spreading."},
+{question:"Someone leaves a rude comment on your social media post. What is the most responsible response?",options:["Reply with an even more insulting comment.","Start an argument publicly.","Post their personal information online.","Stay calm, use the available reporting tools and seek support if needed."],answer:3,feedback:"Correct! Responding calmly and reporting harmful behaviour is a responsible way to handle online conflict."}
+];
+let storyIndex=0,storyPoints=0,storyAnswered=false;
+function startStory(){storyIndex=0;storyPoints=0;document.getElementById('storyStart').style.display='none';document.getElementById('storyResult').style.display='none';document.getElementById('storyPlay').style.display='block';showStory()}
+function showStory(){storyAnswered=false;const item=storyData[storyIndex];document.getElementById('storyQuestion').textContent=item.question;document.getElementById('storyProgress').textContent=`Situation ${storyIndex+1} of ${storyData.length}`;document.getElementById('storyScore').textContent=`Score: ${storyPoints}`;document.getElementById('storyBar').style.width=`${storyIndex/storyData.length*100}%`;document.getElementById('storyFeedback').style.display='none';document.getElementById('storyNext').style.display='none';const choices=document.getElementById('storyChoices');choices.innerHTML='';item.options.forEach((option,index)=>{const button=document.createElement('button');button.className='choice';button.textContent=option;button.onclick=()=>selectStory(index);choices.appendChild(button)})}
+function selectStory(selected){if(storyAnswered)return;storyAnswered=true;const item=storyData[storyIndex],buttons=document.querySelectorAll('#storyChoices .choice');buttons.forEach((button,index)=>{button.disabled=true;if(index===item.answer)button.classList.add('correct');if(index===selected&&selected!==item.answer)button.classList.add('wrong')});const correct=selected===item.answer;if(correct)storyPoints++;const feedback=document.getElementById('storyFeedback');feedback.style.display='block';feedback.innerHTML=correct?`<strong style="color:var(--success)">✓ Excellent choice!</strong><br>${item.feedback}`:`<strong style="color:var(--danger)">✗ Not quite!</strong><br>${item.feedback}`;document.getElementById('storyScore').textContent=`Score: ${storyPoints}`;document.getElementById('storyNext').style.display='inline-block';document.getElementById('storyNext').textContent=storyIndex===storyData.length-1?'See My Results →':'Next Situation →'}
+function nextStory(){storyIndex++;if(storyIndex<storyData.length)showStory();else finishStory()}
+function finishStory(){document.getElementById('storyPlay').style.display='none';document.getElementById('storyResult').style.display='block';const percentage=storyPoints/storyData.length*100;let title,icon,message;if(percentage===100){title='Digital Ethics Champion!';icon='🏆';message='Amazing! You made responsible decisions in every situation. Keep up your excellent digital habits.'}else if(percentage>=50){title='Great Effort!';icon='🌟';message='You understand many important digital ethics principles. Keep practising to improve further.'}else{title='Keep Learning!';icon='🌱';message='Every mistake is an opportunity to learn. Review the website sections and try again!'}document.getElementById('storyResultIcon').textContent=icon;document.getElementById('storyResultTitle').textContent=title;document.getElementById('storyResultText').textContent=message;document.getElementById('storyFinalScore').textContent=`Your final score: ${storyPoints} / ${storyData.length}`;document.getElementById('storyBar').style.width='100%'}
+
+const detectiveData=[
+{question:'A stranger sends you a message asking for your home address and school details.',answer:0,feedback:'Red flag! Never share private information with strangers online.'},
+{question:'You ask your friend for permission before uploading a photograph of both of you.',answer:1,feedback:'Good practice! Asking for permission shows respect for another person’s privacy.'},
+{question:'You receive a suspicious link promising a free prize if you enter your account password.',answer:0,feedback:'Red flag! This could be a phishing attempt. Do not click suspicious links or provide passwords.'},
+{question:'You check information using reliable sources before sharing a news article.',answer:1,feedback:'Good practice! Checking information helps prevent misinformation.'},
+{question:'Someone shares another student’s private conversation publicly without permission.',answer:0,feedback:'Red flag! Private conversations should not be shared without consent.'}
+];
+let detectiveIndex=0,detectivePoints=0,detectiveAnswered=false;
+function startDetective(){detectiveIndex=0;detectivePoints=0;document.getElementById('detectiveStart').style.display='none';document.getElementById('detectiveResult').style.display='none';document.getElementById('detectivePlay').style.display='block';showDetective()}
+function showDetective(){detectiveAnswered=false;const item=detectiveData[detectiveIndex];document.getElementById('detectiveQuestion').textContent=item.question;document.getElementById('detectiveProgress').textContent=`Question ${detectiveIndex+1} of ${detectiveData.length}`;document.getElementById('detectiveScore').textContent=`Score: ${detectivePoints}`;document.getElementById('detectiveBar').style.width=`${detectiveIndex/detectiveData.length*100}%`;document.getElementById('detectiveFeedback').style.display='none';document.getElementById('detectiveNext').style.display='none';const choices=document.getElementById('detectiveChoices');choices.innerHTML='';['🚩 Red Flag','✅ Responsible Behaviour'].forEach((option,index)=>{const button=document.createElement('button');button.className='choice';button.textContent=option;button.onclick=()=>selectDetective(index);choices.appendChild(button)})}
+function selectDetective(selected){if(detectiveAnswered)return;detectiveAnswered=true;const item=detectiveData[detectiveIndex],buttons=document.querySelectorAll('#detectiveChoices .choice');buttons.forEach((button,index)=>{button.disabled=true;if(index===item.answer)button.classList.add('correct');if(index===selected&&selected!==item.answer)button.classList.add('wrong')});const correct=selected===item.answer;if(correct)detectivePoints++;const feedback=document.getElementById('detectiveFeedback');feedback.style.display='block';feedback.innerHTML=correct?`<strong style="color:var(--success)">✓ Correct identification!</strong><br>${item.feedback}`:`<strong style="color:var(--danger)">✗ Incorrect identification!</strong><br>${item.feedback}`;document.getElementById('detectiveScore').textContent=`Score: ${detectivePoints}`;document.getElementById('detectiveNext').style.display='inline-block';document.getElementById('detectiveNext').textContent=detectiveIndex===detectiveData.length-1?'See My Results →':'Next Question →'}
+function nextDetective(){detectiveIndex++;if(detectiveIndex<detectiveData.length)showDetective();else finishDetective()}
+function finishDetective(){document.getElementById('detectivePlay').style.display='none';document.getElementById('detectiveResult').style.display='block';let title,icon,message;if(detectivePoints===5){title='Outstanding Detective!';icon='🏆';message='Perfect score! You successfully identified every digital red flag and responsible action.'}else if(detectivePoints>=3){title='Well Done!';icon='🌟';message='You have a good understanding of online safety. Keep improving your digital awareness!'}else{title='Keep Practising!';icon='🔍';message='There is more to learn about online safety. Review the tips and give the challenge another try.'}document.getElementById('detectiveResultIcon').textContent=icon;document.getElementById('detectiveResultTitle').textContent=title;document.getElementById('detectiveResultText').textContent=message;document.getElementById('detectiveFinalScore').textContent=`Your final score: ${detectivePoints} / ${detectiveData.length}`;document.getElementById('detectiveBar').style.width='100%'}
+</script>
+</body>
+</html>
